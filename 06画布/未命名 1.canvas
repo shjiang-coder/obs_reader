@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"3410eb2015293cd7","type":"text","text":"<center>RNA-seq  Different Anlysis 差异分析</center>","x":-155,"y":-240,"width":250,"height":60,"color":"2"},
+		{"id":"c90a56be7683eb12","type":"text","text":"<center>Match against the comment TF file(Ghi_TF_list.txt) 匹配TF注释文件</center>","x":-238,"y":-140,"width":418,"height":80,"color":"3"},
+		{"id":"d580ce382e285df2","type":"text","text":"<center>Word frequency statistics 统计词频</center>","x":-154,"y":-20,"width":250,"height":60,"color":"6"},
+		{"id":"4ed80f9d200a92b0","type":"text","text":"<center>Visual display of word cloud 可视化词云</center>","x":-168,"y":80,"width":278,"height":63,"color":"5"},
+		{"id":"00f22b93520e6fec","type":"text","text":"<center>RNA-seq   Map  Genome(TM1_NBI V1.1)\n          比对参考基因组</center>","x":-203,"y":-340,"width":347,"height":60,"color":"1"}
+	],
+	"edges":[
+		{"id":"6f878982265e19e4","fromNode":"00f22b93520e6fec","fromSide":"bottom","toNode":"3410eb2015293cd7","toSide":"top"},
+		{"id":"9e7e038d222bd5e0","fromNode":"3410eb2015293cd7","fromSide":"bottom","toNode":"c90a56be7683eb12","toSide":"top"},
+		{"id":"21fa613b71bbbf4c","fromNode":"c90a56be7683eb12","fromSide":"bottom","toNode":"d580ce382e285df2","toSide":"top"},
+		{"id":"0e0b6dcd1cc8f435","fromNode":"d580ce382e285df2","fromSide":"bottom","toNode":"4ed80f9d200a92b0","toSide":"top"}
+	]
+}

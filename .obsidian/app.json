@@ -1,0 +1,19 @@
+{
+  "defaultViewMode": "source",
+  "livePreview": false,
+  "pdfExportSettings": {
+    "includeName": false,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "promptDelete": false,
+  "readableLineLength": false,
+  "strictLineBreaks": false,
+  "autoPairBrackets": false,
+  "autoPairMarkdown": false,
+  "smartIndentList": false,
+  "autoConvertHtml": true,
+  "focusNewTab": false
+}

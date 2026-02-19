@@ -1,0 +1,79 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#RNA",
+      "color": {
+        "a": 1,
+        "rgb": 13923187
+      }
+    },
+    {
+      "query": "tag:#ATAC",
+      "color": {
+        "a": 1,
+        "rgb": 15125395
+      }
+    },
+    {
+      "query": "tag:#genefamily",
+      "color": {
+        "a": 1,
+        "rgb": 13760896
+      }
+    },
+    {
+      "query": "tag:#Geneediting",
+      "color": {
+        "a": 1,
+        "rgb": 11956464
+      }
+    },
+    {
+      "query": "tag:#功能注释",
+      "color": {
+        "a": 1,
+        "rgb": 5431473
+      }
+    },
+    {
+      "query": "tag:#配置  ",
+      "color": {
+        "a": 1,
+        "rgb": 5419488
+      }
+    },
+    {
+      "query": "tag:#基因家族文献",
+      "color": {
+        "a": 1,
+        "rgb": 5395168
+      }
+    },
+    {
+      "query": "tag:#转录因子",
+      "color": {
+        "a": 1,
+        "rgb": 4383984
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -0.3,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.25883865621817026,
+  "close": true
+}

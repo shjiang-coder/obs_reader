@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode 集群分析流程</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 2rem;
+        }
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            color: #3498db;
+            margin-top: 1.5rem;
+        }
+        .code-block {
+            background-color: #f1f1f1;
+            border-radius: 4px;
+            padding: 1rem;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .tag {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        nav {
+            background-color: #34495e;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .outline-nav {
+            position: sticky;
+            top: 2rem;
+            width: 220px;
+            height: calc(100vh - 4rem);
+            overflow-y: auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem;
+        }
+        .outline-nav h3 {
+            margin-top: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .outline-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .outline-nav li {
+            margin-bottom: 0.5rem;
+        }
+        .outline-nav a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+        }
+        .outline-nav a:hover {
+            background-color: #f5f5f5;
+        }
+        .outline-nav a.active {
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .outline-nav {
+                position: static;
+                width: 100%;
+                height: auto;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Barcode 上游流程分析说明文档</h1>
+    </header>
+    
+    <nav>
+        <a href="#flowchart">流程图</a>
+        <a href="#data">数据备份</a>
+        <a href="#text-check">文本检测</a>
+        <a href="#snakemake">Snakemake运行</a>
+        <a href="#lsf">LSF作业提交</a>
+        <a href="#errors">日常报错</a>
+    </nav>
+    
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="section">
+                    <h2>标签</h2>
+                    <span class="tag">#Geneediting</span>
+                    <span class="tag">[[Geneediting]]</span>
+                </div>
+                
+                <div id="flowchart" class="section">
+                    <h2>流程图</h2>
+                    <img src="https://cdn.nlark.com/yuque/0/2025/png/43475033/1752073402880-a9aecaad-03ab-48e4-b410-58e4c1a6ba7c.png?x-oss-process=image%2Fformat%2Cwebp" 
+                         alt="基因编辑分析流程图" 
+                         style="max-width:100%; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                </div>
+                
+                <div id="data" class="section">
+                    <h2>数据备份</h2>
+                    <h3 id="data-link">数据链接</h3>
+                    <div class="code-block">
+通过网盘分享的文件：基因编辑课程<br>
+链接: https://pan.baidu.com/s/1Aaw3Dbh9z1nT0Road7OJxQ?pwd=u9bd 提取码: u9bd<br>
+--来自百度网盘超级会员v6的分享
+                    </div>
+                    
+                    <h3 id="create-raw-data">创建Raw_data</h3>
+                    <div class="code-block">
+mkdir raw_data
+                    </div>
+                </div>
+                
+                <div id="text-check" class="section">
+                    <h2>检测txt文本格式</h2>
+                    <h3 id="check-spaces">检查文本文件空格</h3>
+                    <div class="code-block">
+zmx_description.txt<br>
+zmx_primer.txt
+                    </div>
+                    
+                    <h3 id="format-conversion">Windows格式转化Linux格式</h3>
+                    <div class="code-block">
+dos2unix  
+                    </div>
+                </div>
+                
+                <div id="snakemake" class="section">
+                    <h2>登录节点运行snakemake</h2>
+                    <h3 id="edit-config">编辑config文件</h3>
+                    <div class="code-block">
+/home/shjiang/biosoft/Snakemake_CRISPR_Barcode_HiTom_Analysis/config
+                    </div>
+                    
+                    <h3 id="activate-env">启动环境</h3>
+                    <div class="code-block">
+conda activate snakemake
+                    </div>
+                    
+                    <h3 id="simulate-check">模拟检查配置</h3>
+                    <div class="code-block">
+snakemake --use-conda -n
+                    </div>
+                    
+                    <h3 id="interactive-mode">进交互</h3>
+                    <div class="code-block">
+bsub -q interactive -Is bash
+                    </div>
+                    
+                    <h3 id="activate-env-again">启动环境</h3>
+                    <div class="code-block">
+conda activate snakemake
+                    </div>
+                </div>
+                
+                <div id="lsf" class="section">
+                    <h2>LSF提交作业</h2>
+                    <h3 id="command-line">命令行</h3>
+                    <div class="code-block">
+snakemake --use-conda --cores 10
+                    </div>
+                    
+                    <h3 id="submit-barcode">（集群）提交Barcode作业，创建barcode.lsf</h3>
+                    <div class="code-block">
+vi barcode.lsf
+                    </div>
+                    
+                    <h3 id="script-content">脚本</h3>
+                    <div class="code-block">
+#!/bin/bash<br>
+#BSUB -J Barcode<br>
+#BSUB -n 5<br>
+#BSUB -R span[hosts=1]<br>
+#BSUB -o %J.out<br>
+#BSUB -e %J.err<br>
+#BSUB -q normal<br>
+snakemake --use-conda --cluster qsub --jobs 100
+                    </div>
+                    
+                    <h3 id="integrate-results">结果整合结果至网页报告</h3>
+                    <p>整合结果至网页报告</p>
+                    <div class="code-block">
+snakemake --report report.html
+                    </div>
+                </div>
+                
+                <div id="errors" class="section">
+                    <h2>日常报错</h2>
+                    <h3 id="conda-channel">conda环境通道设置</h3>
+                    <p>snakemake --cleanup-metadata results/Barcode_37_827_Barcode_pair_Results/Cas9/CRISPResso_on_41</p>
+                    <div class="code-block">
+conda config --set channel_priority strict
+                    </div>
+                    
+                    <h3 id="conda-install">conda安装问题</h3>
+                    <div class="code-block">
+conda update -n base -c defaults conda
+                    </div>
+                    
+                    <h3 id="flash-install">flash安装问题</h3>
+                    <div class="code-block">
+conda install -c conda-forge flash
+                    </div>
+                    
+                    <h3 id="seqkit-install">seqkit安装问题</h3>
+                    <div class="code-block">
+conda install seqkit -c bioconda
+                    </div>
+                </div>
+            </div>
+            
+            <div class="outline-nav">
+                <h3>内容大纲</h3>
+                <ul>
+                    <li><a href="#flowchart">流程图</a></li>
+                    <li>
+                        <a href="#data">数据备份</a>
+                        <ul>
+                            <li><a href="#data-link">数据链接</a></li>
+                            <li><a href="#create-raw-data">创建Raw_data</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#text-check">文本检测</a>
+                        <ul>
+                            <li><a href="#check-spaces">检查文本文件空格</a></li>
+                            <li><a href="#format-conversion">Windows格式转化Linux格式</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#snakemake">Snakemake运行</a>
+                        <ul>
+                            <li><a href="#edit-config">编辑config文件</a></li>
+                            <li><a href="#activate-env">启动环境</a></li>
+                            <li><a href="#simulate-check">模拟检查配置</a></li>
+                            <li><a href="#interactive-mode">进交互</a></li>
+                            <li><a href="#activate-env-again">启动环境</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#lsf">LSF作业提交</a>
+                        <ul>
+                            <li><a href="#command-line">命令行</a></li>
+                            <li><a href="#submit-barcode">（集群）提交Barcode作业</a></li>
+                            <li><a href="#script-content">脚本</a></li>
+                            <li><a href="#integrate-results">结果整合至网页报告</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#errors">日常报错</a>
+                        <ul>
+                            <li><a href="#conda-channel">conda环境通道设置</a></li>
+                            <li><a href="#conda-install">conda安装问题</a></li>
+                            <li><a href="#flash-install">flash安装问题</a></li>
+                            <li><a href="#seqkit-install">seqkit安装问题</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 为大纲导航添加点击事件，实现平滑滚动
+        document.querySelectorAll('.outline-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 平滑滚动到目标元素
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // 更新导航项的活动状态
+                    document.querySelectorAll('.outline-nav a').forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // 监听滚动事件，更新当前活动的导航项
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY;
+            const headers = document.querySelectorAll('h2, h3');
+            let currentSectionId = '';
+            
+            headers.forEach(header => {
+                const headerTop = header.offsetTop - 100; // 减去一些偏移量，使判断更准确
+                const headerHeight = header.offsetHeight;
+                
+                if (scrollPosition >= headerTop && scrollPosition < headerTop + headerHeight) {
+                    currentSectionId = '#' + header.getAttribute('id');
+                }
+            });
+            
+            // 更新导航项的活动状态
+            document.querySelectorAll('.outline-nav a').forEach(navItem => {
+                navItem.classList.remove('active');
+                
+                if (navItem.getAttribute('href') === currentSectionId) {
+                    navItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

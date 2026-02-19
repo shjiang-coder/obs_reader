@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"e22643487fcd6ab9","x":-196,"y":-260,"width":250,"height":60,"color":"1","type":"text","text":"建立raw_data数据备份"},
+		{"id":"ec08014bfbada926","x":-196,"y":-160,"width":250,"height":60,"color":"2","type":"text","text":"拷贝到工作目录Barcode"},
+		{"id":"9c5001211eae7b90","x":-196,"y":-60,"width":250,"height":60,"color":"3","type":"text","text":"检测txt文本文件格式问题"},
+		{"id":"8aa0e0476ca5299d","x":-196,"y":40,"width":250,"height":60,"color":"4","type":"text","text":"登录节点运行snkemake"},
+		{"id":"7fa0a7cfc9b1abf5","x":-18,"y":160,"width":145,"height":50,"color":"5","type":"text","text":"成功运行"},
+		{"id":"1053c1f781a43d76","x":-269,"y":160,"width":96,"height":50,"color":"6","type":"text","text":"报错"},
+		{"id":"c7718dc8b7ad28cb","x":-18,"y":280,"width":156,"height":52,"color":"5","type":"text","text":"lsf 提交集群"},
+		{"id":"396aef50a9c8be48","x":-527,"y":256,"width":306,"height":50,"color":"6","type":"text","text":"conda版本问题导致软件下载失败"},
+		{"id":"40df42ca3ed835e0","x":-321,"y":332,"width":250,"height":60,"color":"6","type":"text","text":"flash软件没有安装成功"}
+	],
+	"edges":[
+		{"id":"534a40389fe70390","fromNode":"1053c1f781a43d76","fromSide":"top","toNode":"9c5001211eae7b90","toSide":"left","label":"检查"},
+		{"id":"ea2142b49cbfd346","fromNode":"8aa0e0476ca5299d","fromSide":"bottom","toNode":"1053c1f781a43d76","toSide":"top"},
+		{"id":"8da11919241ab9e5","fromNode":"9c5001211eae7b90","fromSide":"bottom","toNode":"8aa0e0476ca5299d","toSide":"top"},
+		{"id":"6be4e7649a41e570","fromNode":"e22643487fcd6ab9","fromSide":"bottom","toNode":"ec08014bfbada926","toSide":"top"},
+		{"id":"851949f92f38d21d","fromNode":"ec08014bfbada926","fromSide":"bottom","toNode":"9c5001211eae7b90","toSide":"top"},
+		{"id":"5cbd2b162d23e859","fromNode":"8aa0e0476ca5299d","fromSide":"bottom","toNode":"7fa0a7cfc9b1abf5","toSide":"top"},
+		{"id":"fc7d04b376a1a6e4","fromNode":"7fa0a7cfc9b1abf5","fromSide":"bottom","toNode":"c7718dc8b7ad28cb","toSide":"top"},
+		{"id":"7c7ab868a30690d9","fromNode":"1053c1f781a43d76","fromSide":"bottom","toNode":"396aef50a9c8be48","toSide":"top"},
+		{"id":"29374ab305c2b6ec","fromNode":"1053c1f781a43d76","fromSide":"bottom","toNode":"40df42ca3ed835e0","toSide":"top"}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"84dca418f93ae706","x":-205,"y":-333,"width":250,"height":60,"type":"text","text":"数据质控"},
+		{"id":"e2eceb0071da4b08","x":-132,"y":-220,"width":105,"height":60,"type":"text","text":"比对"},
+		{"id":"f22d0226e6ec6043","x":-147,"y":-120,"width":136,"height":50,"type":"text","text":"PCR去重"},
+		{"id":"50e9299a02894006","x":-205,"y":-40,"width":250,"height":60,"type":"text","text":"去除线粒体、叶绿体"},
+		{"id":"1f591d7507b2b380","type":"text","text":"bam转bed","x":-168,"y":80,"width":177,"height":50},
+		{"id":"cda5c46dffe4485a","type":"text","text":"Call Peak","x":-167,"y":260,"width":177,"height":50},
+		{"id":"7ae60259a67a5d5f","type":"text","text":"去除9bp gap","x":-168,"y":180,"width":177,"height":50},
+		{"id":"335590fbd0d81482","x":-136,"y":360,"width":250,"height":60,"type":"text","text":""}
+	],
+	"edges":[
+		{"id":"e6118afbbde35af9","fromNode":"84dca418f93ae706","fromSide":"bottom","toNode":"e2eceb0071da4b08","toSide":"top"},
+		{"id":"0aeff265da41a6f4","fromNode":"e2eceb0071da4b08","fromSide":"bottom","toNode":"f22d0226e6ec6043","toSide":"top"},
+		{"id":"c4103e309b7a40e2","fromNode":"f22d0226e6ec6043","fromSide":"bottom","toNode":"50e9299a02894006","toSide":"top"},
+		{"id":"e766ad237daac942","fromNode":"50e9299a02894006","fromSide":"bottom","toNode":"1f591d7507b2b380","toSide":"top"},
+		{"id":"6e257066eb4231a3","fromNode":"1f591d7507b2b380","fromSide":"bottom","toNode":"7ae60259a67a5d5f","toSide":"top"},
+		{"id":"0486109b47f516b6","fromNode":"7ae60259a67a5d5f","fromSide":"bottom","toNode":"cda5c46dffe4485a","toSide":"top"}
+	]
+}

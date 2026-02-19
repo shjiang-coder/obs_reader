@@ -1,0 +1,31 @@
+{
+	"nodes":[
+		{"id":"bd89f65afcef7832","type":"text","text":"核桃不饱和脂肪酸","x":-200,"y":-440,"width":192,"height":50,"color":"2"},
+		{"id":"56c125b80100fd19","type":"text","text":"脂肪酸中含有α- 亚麻酸","x":80,"y":-440,"width":240,"height":50,"color":"2"},
+		{"id":"8e4b92d13b9d9f62","type":"text","text":"新疆187品种核桃不饱和脂肪酸FAD基因家族分析","x":-133,"y":-620,"width":250,"height":70,"color":"2"},
+		{"id":"463070082fcec888","x":-460,"y":-250,"width":282,"height":80,"color":"5","type":"text","text":"转录组数据挖掘FAD基因家族在那个时期的显著差异"},
+		{"id":"ce328f23b6234a76","type":"text","text":"选取FAD基因 相关油分基因进行qRT-PCR验证","x":220,"y":-60,"width":300,"height":60,"color":"3"},
+		{"id":"71611c1a748a119c","type":"text","text":"测定不饱和脂肪酸、α- 亚麻酸","x":220,"y":60,"width":280,"height":60,"color":"3"},
+		{"id":"43586a2c398c7bb0","x":203,"y":-680,"width":267,"height":181,"color":"6","type":"text","text":"α- 亚麻酸营养价值：\nα- 亚麻酸在人体内可转化为 DHA 和 EPA，有助于大脑发育、改善记忆力，还能调节血脂、降低心血管疾病风险。"},
+		{"id":"2bf7d68467f130f8","x":280,"y":-230,"width":160,"height":59,"color":"3","type":"text","text":"表达模式分析"},
+		{"id":"86480e5b8b3f44aa","type":"text","text":"通过已发表文章和转录组数据定位FAD基因家族","x":-114,"y":-340,"width":314,"height":60,"color":"1"},
+		{"id":"58cde2fee8e02859","type":"text","text":"LUC实验验证调控、酵母单杂","x":-232,"y":90,"width":330,"height":60,"color":"5"},
+		{"id":"27e8fce970db90af","x":-520,"y":-60,"width":250,"height":60,"color":"5","type":"text","text":"进行相关功能注释定位通路"},
+		{"id":"0c3ff1d8828bee7b","x":-232,"y":-90,"width":295,"height":60,"color":"5","type":"text","text":"根据通路预测相关调控靶基因"},
+		{"id":"c457b125e34d1858","x":3,"y":-201,"width":250,"height":60,"color":"3","type":"text","text":"调控元件分析"}
+	],
+	"edges":[
+		{"id":"51280b5849047a67","fromNode":"bd89f65afcef7832","fromSide":"right","toNode":"56c125b80100fd19","toSide":"left"},
+		{"id":"a6863ccf648d8249","fromNode":"8e4b92d13b9d9f62","fromSide":"bottom","toNode":"bd89f65afcef7832","toSide":"top"},
+		{"id":"28d7ac09d6079491","fromNode":"56c125b80100fd19","fromSide":"bottom","toNode":"86480e5b8b3f44aa","toSide":"top"},
+		{"id":"4f565243757881bd","fromNode":"86480e5b8b3f44aa","fromSide":"bottom","toNode":"463070082fcec888","toSide":"top"},
+		{"id":"6d76fb094ec168f1","fromNode":"463070082fcec888","fromSide":"bottom","toNode":"27e8fce970db90af","toSide":"top"},
+		{"id":"fc17a6431b365c0a","fromNode":"27e8fce970db90af","fromSide":"bottom","toNode":"0c3ff1d8828bee7b","toSide":"left"},
+		{"id":"eb613f4a88ef3b83","fromNode":"0c3ff1d8828bee7b","fromSide":"bottom","toNode":"58cde2fee8e02859","toSide":"top"},
+		{"id":"77ac74c68708c902","fromNode":"86480e5b8b3f44aa","fromSide":"bottom","toNode":"2bf7d68467f130f8","toSide":"top"},
+		{"id":"7799fbb2cc842cf7","fromNode":"2bf7d68467f130f8","fromSide":"bottom","toNode":"ce328f23b6234a76","toSide":"top"},
+		{"id":"e0b26c6e0208dcc0","fromNode":"ce328f23b6234a76","fromSide":"bottom","toNode":"71611c1a748a119c","toSide":"top"},
+		{"id":"b7ee542b60a20e14","fromNode":"86480e5b8b3f44aa","fromSide":"bottom","toNode":"c457b125e34d1858","toSide":"top"},
+		{"id":"7b500c657f027625","fromNode":"43586a2c398c7bb0","fromSide":"bottom","toNode":"56c125b80100fd19","toSide":"top"}
+	]
+}

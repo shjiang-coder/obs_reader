@@ -1,0 +1,13 @@
+{
+  "queries": [
+    {
+      "createdAt": "2025/06/30 20:24:26",
+      "id": "202506302024260",
+      "pinnedAt": "",
+      "querystring": "[{\"type\":\"TAG\",\"value\":{\"operator\":\"CONTAIN\",\"value\":\"gg\"},\"relation\":\"AND\"}]",
+      "title": "割发代首",
+      "updatedAt": "2025/06/30 20:24:26",
+      "userId": "Thino"
+    }
+  ]
+}
